@@ -1,30 +1,54 @@
-# --- Data (stored on SLF storage, not in Git) ---
-data/raw/
-data/processed/
+# ── Machine-specific config & secrets ──
+config/local.yaml
+.env
+*.key
 
-# --- Generated outputs ---
+# ── Outputs (regenerable) ──
+output/
 figures/
+*.png
+*.pdf
+*.svg
+!docs/**/*.png        # exception: keep images used in README/docs
 
-# --- Large data formats, wherever they are ---
-*.nc
+# ── Data (lives on the network drive, not in Git) ──
+data/
+*.csv
 *.h5
 *.hdf5
+*.nc
+*.root
 *.parquet
-*.zip
+*.npy
+*.npz
+*.dat
+*.bin
 
-# --- Python ---
+# ── Python ──
 __pycache__/
-*.pyc
-.venv/
-venv/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
 
-# --- Jupyter ---
+# ── Virtual environments ──
+venv/
+.venv/
+env/
+
+# ── Jupyter ──
 .ipynb_checkpoints/
 
-# --- Secrets (passwords, tokens, server logins) ---
-.env
+# ── Editors / IDEs ──
+.vscode/
+.idea/
+*.swp
 
-# --- Windows / editor clutter ---
+# ── OS junk ──
+.DS_Store
 Thumbs.db
 desktop.ini
-.vscode/
+
+# ── Logs & temp ──
+*.log
+*.tmp
