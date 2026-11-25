@@ -2,12 +2,19 @@ name: muoniverse
 channels:
   - conda-forge
 dependencies:
-  - python=3.13
+  - python=3.12
+  # core
   - numpy
   - pandas
   - scipy
-  - xarray
-  - netcdf4
+  # plotting
   - matplotlib
+  # config
+  - pyyaml
+  # notebooks
   - jupyterlab
   - ipykernel
+  # optional, add if you need them:
+  # - xarray        # labelled multi-dim data (time series per detector)
+  # - uproot        # if your detector writes .root files
+  # - h5py          # if data is HDF5

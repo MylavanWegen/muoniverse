@@ -7,6 +7,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
+from config import load_config
+
+cfg = load_config()
+raw_dir = cfg["paths"]["raw_data"]        # already a Path
+for f in raw_dir.glob("*.dat"):
+    ...
+    
 # default file, used when you press Run in VS Code
 DEFAULT_FILE = 'timestamps_27_05_2024.bin.bak2'
 BIN_MINUTES = 30
