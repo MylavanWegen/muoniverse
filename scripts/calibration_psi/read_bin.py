@@ -3,13 +3,15 @@ import sys
 from pathlib import Path
 from datetime import datetime
 
-# default file, used when you press Run in VS Code
-DEFAULT_FILE = 'timestamps_27_05_2024.bin.bak2'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # so scripts/config.py is found
+from config import data_file
 
-if len(sys.argv) > 1:
-    name = Path(sys.argv[1])                      # name given in the terminal
-else:
-    name = Path(__file__).parent / DEFAULT_FILE   # file next to this script
+# ── change this to read a different test file (VS Code Run button) ──
+# A plain name is looked up in the raw_data folder from config/local.yaml.
+DEFAULT_FILE = 'timestamps_empty.bin'
+
+name = data_file(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_FILE)
+print(f"Reading {name}")
 
 with open(name, 'rb') as binary_file:
     while True:
